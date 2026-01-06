@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.4.0] - 2026-01-06
+
+### Fixed
+- **CollectionUtil**: Fixed `IsEmpty()` method to properly check numeric zero values (int, int32, int64, float32, float64) as empty
+
+### Changed
+- **Tests**: Updated `IsEmpty()` test cases to cover all numeric types with zero and non-zero values
+
 ## [v2.3.0] - 2025-10-16
 
 ### Added

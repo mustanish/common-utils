@@ -66,6 +66,10 @@ func (c *CollectionUtil) IsEmpty(val any) bool {
 	}
 
 	switch v := val.(type) {
+	case bool:
+		return !v
+	case int, int32, int64, float32, float64:
+		return reflect.ValueOf(v).IsZero()
 	case string:
 		return strings.TrimSpace(v) == ""
 	case []any:

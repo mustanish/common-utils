@@ -32,8 +32,18 @@ func TestIsEmpty(t *testing.T) {
 		{"non-empty string slice", []string{"a", "b"}, false},
 		{"empty map", map[string]any{}, true},
 		{"non-empty map", map[string]any{"key": "value"}, false},
-		{"zero int", 0, false},
+		{"zero int", 0, true},
 		{"non-zero int", 42, false},
+		{"zero int32", int32(0), true},
+		{"non-zero int32", int32(42), false},
+		{"zero int64", int64(0), true},
+		{"non-zero int64", int64(100), false},
+		{"zero float32", float32(0.0), true},
+		{"non-zero float32", float32(3.14), false},
+		{"zero float64", float64(0.0), true},
+		{"non-zero float64", 99.99, false},
+		{"false bool", false, true},
+		{"true bool", true, false},
 	}
 
 	for _, tt := range tests {
