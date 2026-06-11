@@ -67,6 +67,7 @@ tomorrow := dateUtil.AddDays(dateUtil.Today(), 1)
 | **assertionutil** | Safe type extraction | `GetStringOrEmpty`, `GetStringSlice`, `GetInt` |
 | **collectionutil** | Collection operations | `SliceUnique`, `ConvertToMap`, `MapFilter` |
 | **dateutil** | Date/time utilities | `Parse`, `AddDays`, `IsAfter`, `NowUTC` |
+| **gcplabelutil** | Encode/Decode safe values for GCP Labels | `Encode`, `Decode` |
 
 ## Features
 
@@ -91,6 +92,10 @@ tomorrow := dateUtil.AddDays(dateUtil.Today(), 1)
 - Date arithmetic (`AddDays`, `AddMonths`, `AddYears`)
 - Business day calculations
 - 5 essential date formats (RFC3339, SimpleDateTime, USDate, etc.)
+
+### GcpLabelUtil ###
+- Flexible conversion of strings into GCP-safe label values
+- Handle encoding and decoding of email values separately
 
 ## Examples
 
@@ -171,6 +176,16 @@ if util.IsAfter(future, util.Today()) {
 if util.IsBusinessDay(util.Today()) {
     nextBizDay := util.AddBusinessDays(util.Today(), 5)
 }
+```
+</details>
+
+<details>
+<summary>GCP Label Operations </summary>
+
+```go
+util := gcllabeluitl.NewGcpLabelUtil()
+encoded := util.Encode(Tags.CreatedByEmail, "Vansham.Aggarwal@example.com")
+decoded := util.Decode(Tags.CreatedByEmail, "vansham-aggarwal_example-com")
 ```
 </details>
 
