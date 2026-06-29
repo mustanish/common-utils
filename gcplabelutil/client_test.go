@@ -165,6 +165,32 @@ func TestDecode_Email(t *testing.T) {
 	}
 }
 
+func TestDecode_ProjectIONumber(t *testing.T) {
+	client := &GcpLabelClient{}
+
+	tests := []struct {
+		name     string
+		input    string
+		expected string
+	}{
+		{"simple io number", "io-12345", "IO.12345"},
+		{"project number with underscore", "proj_001", "PROJ 001"},
+		{"already uppercase chars", "abc-def", "ABC.DEF"},
+		{"mixed underscores and dashes", "io_num-123", "IO NUM.123"},
+		{"no special chars", "project123", "PROJECT123"},
+		{"empty string", "", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := client.Decode(Tags.ProjectIONumber, tt.input)
+			if result != tt.expected {
+				t.Errorf("Decode(ProjectIONumber, %q) = %q, want %q", tt.input, result, tt.expected)
+			}
+		})
+	}
+}
+
 // ---------- Round-trip tests ----------
 
 func TestEncodeDecode_RoundTrip(t *testing.T) {

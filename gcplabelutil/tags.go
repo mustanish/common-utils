@@ -29,6 +29,7 @@ var Tags = struct {
 	SscanningEnabled   Tag
 	SecurityException  Tag
 	CreatedByEmail     Tag
+	ProjectIONumber    Tag
 }{
 	AccountType:        "accounttype",
 	Application:        "application",
@@ -56,4 +57,5 @@ var Tags = struct {
 	SscanningEnabled:   "sscanning_enabled",
 	SecurityException:  "securityexception",
 	CreatedByEmail:     "createdbyemail",
+	ProjectIONumber:    "projectionumber",
 }
