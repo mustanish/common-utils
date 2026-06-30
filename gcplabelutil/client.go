@@ -65,6 +65,8 @@ func (m *GcpLabelClient) Decode(tag Tag, encodedValue string) string {
 	switch tag {
 	case Tags.ContactEmail, Tags.CreatedByEmail, Tags.OwnerEmail:
 		return m.decodeEmail(encodedValue)
+	case Tags.ProjectIONumber:
+		return m.decodeProjectIONumber(encodedValue)
 	default:
 		return m.decodeCommon(encodedValue)
 	}
@@ -98,4 +100,9 @@ func (m *GcpLabelClient) decodeEmail(encodedValue string) string {
 	// In the domain part, "-" was originally "." (domains use dots, not commas/semicolons).
 	// In the local part, "_" was originally " " and "-" was originally "." (best guess).
 	return fmt.Sprintf("%s@%s", m.decodeCommon(local), m.decodeCommon(domain))
+}
+
+// decodeProjectIONumber reverses encoding for project/IO numbers, restoring uppercase formatting.
+func (m *GcpLabelClient) decodeProjectIONumber(encodedValue string) string {
+	return strings.ToUpper(commonDecodeReplacer.Replace(encodedValue))
 }
