@@ -22,6 +22,7 @@ var commonEncodeReplacer = strings.NewReplacer(
 	".", "-",
 	"+", "",
 	"&", "",
+	"/", "-",
 )
 
 // commonDecodeReplacer holds the reverse replacement rules.
@@ -67,6 +68,8 @@ func (m *GcpLabelClient) Decode(tag Tag, encodedValue string) string {
 		return m.decodeEmail(encodedValue)
 	case Tags.ProjectIONumber:
 		return m.decodeProjectIONumber(encodedValue)
+	case Tags.GitlabRepo:
+		return m.decodeGitlabRepo(encodedValue)
 	default:
 		return m.decodeCommon(encodedValue)
 	}
@@ -105,4 +108,9 @@ func (m *GcpLabelClient) decodeEmail(encodedValue string) string {
 // decodeProjectIONumber reverses encoding for project/IO numbers, restoring uppercase formatting.
 func (m *GcpLabelClient) decodeProjectIONumber(encodedValue string) string {
 	return strings.ToUpper(commonDecodeReplacer.Replace(encodedValue))
+}
+
+// decodeGitlabRepo reverses encoding for GitLab repo paths, restoring "/" from "-".
+func (m *GcpLabelClient) decodeGitlabRepo(encodedValue string) string {
+	return strings.ReplaceAll(encodedValue, "-", "/")
 }

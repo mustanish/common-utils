@@ -191,6 +191,30 @@ func TestDecode_ProjectIONumber(t *testing.T) {
 	}
 }
 
+func TestDecode_GitlabRepo(t *testing.T) {
+	client := &GcpLabelClient{}
+
+	tests := []struct {
+		name     string
+		input    string
+		expected string
+	}{
+		{"simple repo path", "group-project", "group/project"},
+		{"nested repo path", "org-team-project", "org/team/project"},
+		{"no dashes", "project", "project"},
+		{"multiple dashes", "a-b-c-d", "a/b/c/d"},
+		{"empty string", "", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := client.Decode(Tags.GitlabRepo, tt.input)
+			if result != tt.expected {
+				t.Errorf("Decode(GitlabRepo, %q) = %q, want %q", tt.input, result, tt.expected)
+			}
+		})
+	}
+}
 // ---------- Round-trip tests ----------
 
 func TestEncodeDecode_RoundTrip(t *testing.T) {
@@ -217,3 +241,4 @@ func TestEncodeDecode_RoundTrip(t *testing.T) {
 		})
 	}
 }
+
