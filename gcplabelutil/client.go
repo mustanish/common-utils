@@ -22,6 +22,7 @@ var commonEncodeReplacer = strings.NewReplacer(
 	".", "-",
 	"+", "",
 	"&", "",
+	"/", "-",
 )
 
 // commonDecodeReplacer holds the reverse replacement rules.
