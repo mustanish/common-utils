@@ -5,6 +5,7 @@ type Tag string
 var Tags = struct {
 	AccountType        Tag
 	Application        Tag
+	ApplicationUuid    Tag
 	AutopatcherEnabled Tag
 	AutopatcherPlan    Tag
 	BackupEnabled      Tag
@@ -33,6 +34,7 @@ var Tags = struct {
 }{
 	AccountType:        "accounttype",
 	Application:        "application",
+	ApplicationUuid:    "application_uuid",
 	AutopatcherEnabled: "autopatcher_enabled",
 	AutopatcherPlan:    "autopatcher_plan",
 	BackupEnabled:      "backup_enabled",

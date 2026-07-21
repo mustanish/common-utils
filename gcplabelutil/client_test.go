@@ -84,6 +84,31 @@ func TestEncode_Common(t *testing.T) {
 	}
 }
 
+func TestEncode_GitlabRepo(t *testing.T) {
+	client := &GcpLabelClient{}
+
+	tests := []struct {
+		name     string
+		input    string
+		expected string
+	}{
+		{"single slash", "group/repo", "group.repo"},
+		{"nested groups", "org/team/repo", "org.team.repo"},
+		{"uppercase to lower", "Group/Repo", "group.repo"},
+		{"no slash", "repo", "repo"},
+		{"empty string", "", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := client.Encode(Tags.GitlabRepo, tt.input)
+			if result != tt.expected {
+				t.Errorf("Encode(GitlabRepo, %q) = %q, want %q", tt.input, result, tt.expected)
+			}
+		})
+	}
+}
+
 func TestEncode_Email(t *testing.T) {
 	client := &GcpLabelClient{}
 
@@ -191,6 +216,55 @@ func TestDecode_ProjectIONumber(t *testing.T) {
 	}
 }
 
+func TestDecode_GitlabRepo(t *testing.T) {
+	client := &GcpLabelClient{}
+
+	tests := []struct {
+		name     string
+		input    string
+		expected string
+	}{
+		{"single dot", "group.repo", "group/repo"},
+		{"multiple dots", "org.team.repo", "org/team/repo"},
+		{"uppercase to lower", "Group.Repo", "group/repo"},
+		{"no dot", "repo", "repo"},
+		{"empty string", "", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := client.Decode(Tags.GitlabRepo, tt.input)
+			if result != tt.expected {
+				t.Errorf("Decode(GitlabRepo, %q) = %q, want %q", tt.input, result, tt.expected)
+			}
+		})
+	}
+}
+
+func TestDecode_Identity(t *testing.T) {
+	client := &GcpLabelClient{}
+
+	tests := []struct {
+		name  string
+		tag   Tag
+		input string
+	}{
+		{"ApplicationUuid unchanged", Tags.ApplicationUuid, "a1b2c3d4-e5f6-7890-abcd-ef1234567890"},
+		{"TfcWsName unchanged", Tags.TfcWsName, "my_workspace-name"},
+		{"ApplicationUuid empty", Tags.ApplicationUuid, ""},
+		{"TfcWsName empty", Tags.TfcWsName, ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			result := client.Decode(tt.tag, tt.input)
+			if result != tt.input {
+				t.Errorf("Decode(%q, %q) = %q, want %q", tt.tag, tt.input, result, tt.input)
+			}
+		})
+	}
+}
+
 // ---------- Round-trip tests ----------
 
 func TestEncodeDecode_RoundTrip(t *testing.T) {
@@ -205,6 +279,7 @@ func TestEncodeDecode_RoundTrip(t *testing.T) {
 	}{
 		{"simple email", Tags.ContactEmail, "john.doe@example.com"},
 		{"plain lowercase", Tags.Application, "myapp"},
+		{"gitlab repo", Tags.GitlabRepo, "group/repo"},
 	}
 
 	for _, tt := range tests {

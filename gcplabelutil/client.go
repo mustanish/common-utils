@@ -42,6 +42,8 @@ func (m *GcpLabelClient) Encode(tag Tag, inputValue string) string {
 	switch tag {
 	case Tags.ContactEmail, Tags.CreatedByEmail, Tags.OwnerEmail:
 		return m.encodeEmail(inputValue)
+	case Tags.GitlabRepo:
+		return m.encodeGitlabRepo(inputValue)
 	default:
 		return m.encodeCommon(inputValue)
 	}
@@ -58,6 +60,11 @@ func (m *GcpLabelClient) encodeEmail(inputValue string) string {
 	return fmt.Sprintf("%s_%s", m.encodeCommon(parts[0]), m.encodeCommon(parts[1]))
 }
 
+// encodeGitlabRepo replaces path separators with dots and lowercases the repo path.
+func (m *GcpLabelClient) encodeGitlabRepo(inputValue string) string {
+	return strings.ToLower(strings.ReplaceAll(inputValue, "/", "."))
+}
+
 // Decode reverses the encoding applied by Encode for the given tag type.
 // Note: this is a best-effort inverse - characters that were deleted during
 // encoding ("'", "+", "&") and original casing cannot be restored.
@@ -67,6 +74,12 @@ func (m *GcpLabelClient) Decode(tag Tag, encodedValue string) string {
 		return m.decodeEmail(encodedValue)
 	case Tags.ProjectIONumber:
 		return m.decodeProjectIONumber(encodedValue)
+	case Tags.ApplicationUuid:
+		return m.decodeApplicationUuid(encodedValue)
+	case Tags.TfcWsName:
+		return m.decodeTfcWsName(encodedValue)
+	case Tags.GitlabRepo:
+		return m.decodeGitlabRepo(encodedValue)
 	default:
 		return m.decodeCommon(encodedValue)
 	}
@@ -105,4 +118,19 @@ func (m *GcpLabelClient) decodeEmail(encodedValue string) string {
 // decodeProjectIONumber reverses encoding for project/IO numbers, restoring uppercase formatting.
 func (m *GcpLabelClient) decodeProjectIONumber(encodedValue string) string {
 	return strings.ToUpper(commonDecodeReplacer.Replace(encodedValue))
+}
+
+// decodeApplicationUuid returns the value unchanged, since UUIDs need no decoding.
+func (m *GcpLabelClient) decodeApplicationUuid(encodedValue string) string {
+	return encodedValue
+}
+
+// decodeTfcWsName returns the value unchanged, since workspace names need no decoding.
+func (m *GcpLabelClient) decodeTfcWsName(encodedValue string) string {
+	return encodedValue
+}
+
+// decodeGitlabRepo restores path separators from dots and lowercases the repo path.
+func (m *GcpLabelClient) decodeGitlabRepo(encodedValue string) string {
+	return strings.ToLower(strings.ReplaceAll(encodedValue, ".", "/"))
 }
